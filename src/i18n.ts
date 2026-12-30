@@ -165,6 +165,8 @@ const en = {
   copyLoc: "Copy location",
   sirenHint: "Turn your phone volume up. The alarm helps rescuers find you.",
   sosPreview: "Message",
+  sosNoLoc: "Your location isn’t known yet. Turn on Location (GPS) and tap Try again, or tell the operator your area.",
+  sosMsgNoLoc: "I need help. My phone could not find my location — please call me. — sent with Ashroy",
   close: 'Close',
   offline: 'You’re offline — guides, your plan and saved data still work.',
 };
@@ -335,6 +337,8 @@ const bn: Record<UIKey, string> = {
   copyLoc: "অবস্থান কপি করুন",
   sirenHint: "ফোনের ভলিউম বাড়িয়ে দিন। সাইরেন শুনে উদ্ধারকারীরা আপনাকে খুঁজে পাবেন।",
   sosPreview: "মেসেজ",
+  sosNoLoc: "আপনার অবস্থান এখনও জানা যায়নি। লোকেশন (জিপিএস) চালু করে “আবার চেষ্টা করুন” চাপুন, অথবা অপারেটরকে আপনার এলাকার নাম বলুন।",
+  sosMsgNoLoc: "আমার সাহায্য দরকার। ফোন আমার অবস্থান খুঁজে পায়নি — দয়া করে আমাকে কল করুন। — আশ্রয় অ্যাপ থেকে পাঠানো",
   close: 'বন্ধ',
   offline: 'আপনি অফলাইনে — নির্দেশিকা, আপনার পরিকল্পনা ও সংরক্ষিত তথ্য কাজ করবে।',
 };
