@@ -92,14 +92,18 @@ function sanitizeNote(note: string): string {
 
 const path = (cell: string) => `cells/${cell}.json`;
 
+// The Blob CDN serves compressed files with a weak ETag (W/"…"), but conditional writes
+// (ifMatch) only accept the strong form. Same hash, so strip the prefix.
+const strongEtag = (e: string | undefined) => (e ? e.replace(/^W\//, '') : e);
+
 async function readCell(cell: string): Promise<{ reports: Report[]; etag?: string }> {
   const res = await get(path(cell), { access: 'private', useCache: false });
   if (!res) return { reports: [] };
   try {
     const data = JSON.parse(await new Response(res.stream).text()) as { reports?: Report[] };
-    return { reports: data.reports ?? [], etag: res.blob.etag };
+    return { reports: data.reports ?? [], etag: strongEtag(res.blob.etag) };
   } catch {
-    return { reports: [], etag: res.blob.etag };
+    return { reports: [], etag: strongEtag(res.blob.etag) };
   }
 }
 
