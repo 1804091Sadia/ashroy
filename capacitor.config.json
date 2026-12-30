@@ -1,0 +1,14 @@
+{
+  "appId": "com.sadianova.ashroy",
+  "appName": "Ashroy",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#F3F8F9"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

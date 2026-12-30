@@ -1,0 +1,25 @@
+{
+  "name": "Ashroy (আশ্রয়) — Disaster help",
+  "short_name": "Ashroy",
+  "description": "Rain, wind and river-flood outlook for your area, nearest cyclone shelters and hospitals, a live community map, SOS location sharing and preparedness guides for Bangladesh.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F8F9",
+  "theme_color": "#0E7490",
+  "lang": "bn",
+  "dir": "auto",
+  "categories": ["weather", "utilities", "navigation"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "SOS", "short_name": "SOS", "url": "/?sos=1", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Shelter map", "short_name": "Map", "url": "/?tab=map", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Emergency numbers", "short_name": "Help", "url": "/?tab=help", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
