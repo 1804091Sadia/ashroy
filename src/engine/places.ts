@@ -5,8 +5,8 @@ import type { LatLon, Place, PlaceKind } from './types.ts';
 
 export const OVERPASS = [
   'https://overpass-api.de/api/interpreter',
-  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
   'https://overpass.private.coffee/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
 ];
 
 const at = (p: LatLon, r: number) => `around:${r},${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;

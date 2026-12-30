@@ -105,7 +105,7 @@ export function MapView({ t, lang, dark, place, area, focusId, clearFocus, toast
   // ---- create the map once
   useEffect(() => {
     if (!el.current) return;
-    const m = L.map(el.current, { zoomControl: false, attributionControl: true, center: [place.point.lat, place.point.lon], zoom: place.source === 'default' ? 12 : 14, minZoom: 5, maxZoom: 18 });
+    const m = L.map(el.current, { zoomControl: false, attributionControl: true, center: [place.point.lat, place.point.lon], zoom: place.source === 'default' ? 12 : 13, minZoom: 5, maxZoom: 18 });
     m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     L.control.zoom({ position: 'bottomright', zoomInTitle: '+', zoomOutTitle: '−' }).addTo(m);
     userLayer.current = L.layerGroup().addTo(m);
@@ -166,7 +166,7 @@ export function MapView({ t, lang, dark, place, area, focusId, clearFocus, toast
     origin.current = place.point;
     setOther(null);
     setMoved(false);
-    m.setView(ll, Math.max(m.getZoom(), place.source === 'default' ? 12 : 14));
+    m.setView(ll, Math.max(m.getZoom(), place.source === 'default' ? 12 : 13));
   }, [place]);
 
   // ---- markers

@@ -69,21 +69,46 @@ export function getFlood(p: LatLon, fresh = false): Promise<Fetched<FloodSummary
   });
 }
 
-async function overpass(query: string): Promise<OsmJson> {
-  const body = new URLSearchParams({ data: query });
-  let lastErr: unknown = new Error('overpass');
-  for (const ep of OVERPASS) {
-    try {
-      const r = await fetch(ep, { method: 'POST', body, signal: AbortSignal.timeout(40_000) });
-      if (!r.ok) throw new Error(`overpass ${r.status}`);
-      const j = (await r.json()) as OsmJson;
-      if (overpassFailed(j)) throw new Error(j.remark);
-      return j;
-    } catch (e) {
-      lastErr = e;
-    }
-  }
-  throw lastErr;
+/**
+ * Public Overpass servers are often slow or overloaded, and which one works changes by the hour.
+ * Start with one, add the next after a few seconds (or at once if one fails), keep the first
+ * good answer and cancel the rest.
+ */
+function overpass(query: string, deadlineMs: number): Promise<OsmJson> {
+  return new Promise((resolve, reject) => {
+    const controllers: AbortController[] = [];
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let next = 0;
+    let failed = 0;
+    let done = false;
+    const finish = (fn: () => void) => {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      controllers.forEach((c) => c.abort());
+      fn();
+    };
+    const startNext = () => {
+      if (done || next >= OVERPASS.length) return;
+      const ep = OVERPASS[next++];
+      const c = new AbortController();
+      controllers.push(c);
+      fetch(ep, { method: 'POST', body: new URLSearchParams({ data: query }), signal: c.signal })
+        .then(async (r) => {
+          if (!r.ok) throw new Error(`overpass ${r.status}`);
+          const j = (await r.json()) as OsmJson;
+          if (overpassFailed(j)) throw new Error(j.remark);
+          finish(() => resolve(j));
+        })
+        .catch(() => {
+          if (++failed >= OVERPASS.length) finish(() => reject(new Error('overpass unavailable')));
+          else startNext();
+        });
+    };
+    startNext();
+    for (let i = 1; i < OVERPASS.length; i++) timers.push(setTimeout(startNext, i * 7000));
+    timers.push(setTimeout(() => finish(() => reject(new Error('overpass timeout'))), deadlineMs));
+  });
 }
 
 export function getPlaces(p: LatLon): Promise<Fetched<Place[]>> {
@@ -93,7 +118,8 @@ export function getPlaces(p: LatLon): Promise<Fetched<Place[]>> {
     keyOf(p, 2),
     7 * 24 * 3600_000,
     async () => {
-      const [main, named] = await Promise.allSettled([overpass(placesQuery(p)), overpass(namedSheltersQuery(p))]);
+      // The optional shelter-name search has its own short deadline so it never holds up the main results.
+      const [main, named] = await Promise.allSettled([overpass(placesQuery(p), 75_000), overpass(namedSheltersQuery(p), 25_000)]);
       if (main.status === 'rejected') throw main.reason;
       partial = named.status === 'rejected';
       const elements = [...(main.value.elements ?? []), ...(named.status === 'fulfilled' ? (named.value.elements ?? []) : [])];
