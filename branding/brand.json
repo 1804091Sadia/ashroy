@@ -8,9 +8,16 @@
   "share_label_en": "Open in Ashroy",
   "share_label_bn": "আশ্রয়-এ খুলুন",
   "share_mimes": [],
-  "permissions": ["android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"],
-  "features_optional": ["android.hardware.location.gps"],
-  "functions": ["reports.ts"],
+  "permissions": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION"
+  ],
+  "features_optional": [
+    "android.hardware.location.gps"
+  ],
+  "functions": [
+    "reports.ts"
+  ],
   "deps": {
     "@capacitor/geolocation": "^9.0.1",
     "@vercel/blob": "^3.0.1",
@@ -25,36 +32,108 @@
   "brand": "#0E7490",
   "brand_dark": "#0A4F63",
   "brand_light": "#1597B5",
-  "gradient": ["#1597B5", "#0A4F63"],
+  "gradient": [
+    "#1597B5",
+    "#0A4F63"
+  ],
   "theme_color": "#0E7490",
   "light": {
-    "bg": "#F3F8F9", "surface": "#FFFFFF", "surface-2": "#EAF2F4", "border": "#D5E3E7",
-    "text": "#0F1D21", "muted": "#566A70", "faint": "#88999E",
-    "brand": "#0E7490", "brand-strong": "#0A5A70", "brand-soft": "#E0F1F5", "on-brand": "#FFFFFF",
-    "ok": "#0E8A5F", "ok-soft": "#E2F4EC", "ok-border": "#B5DEC9",
-    "warn": "#B45F06", "warn-soft": "#FFF2E0", "warn-border": "#F2D2A9",
-    "danger": "#C62833", "danger-soft": "#FDECEE", "danger-border": "#F3C0C4",
-    "accent": "#D97706", "accent-soft": "#FFF4DE"
+    "bg": "#F3F8F9",
+    "surface": "#FFFFFF",
+    "surface-2": "#EAF2F4",
+    "border": "#D5E3E7",
+    "text": "#0F1D21",
+    "muted": "#566A70",
+    "faint": "#88999E",
+    "brand": "#0E7490",
+    "brand-strong": "#0A5A70",
+    "brand-soft": "#E0F1F5",
+    "on-brand": "#FFFFFF",
+    "ok": "#0E8A5F",
+    "ok-soft": "#E2F4EC",
+    "ok-border": "#B5DEC9",
+    "warn": "#B45F06",
+    "warn-soft": "#FFF2E0",
+    "warn-border": "#F2D2A9",
+    "danger": "#C62833",
+    "danger-soft": "#FDECEE",
+    "danger-border": "#F3C0C4",
+    "accent": "#D97706",
+    "accent-soft": "#FFF4DE"
   },
   "dark": {
-    "bg": "#0B1517", "surface": "#111F22", "surface-2": "#17282C", "border": "#22383D",
-    "text": "#E3EFF1", "muted": "#9BB1B6", "faint": "#6B8187",
-    "brand": "#4CC3DE", "brand-strong": "#7AD6EA", "brand-soft": "#133238", "on-brand": "#04161A",
-    "ok": "#3CCB92", "ok-soft": "#10291F", "ok-border": "#1F4A39",
-    "warn": "#FFAE5C", "warn-soft": "#2C1F10", "warn-border": "#5A3B19",
-    "danger": "#FF6B75", "danger-soft": "#2D1517", "danger-border": "#5B252A",
-    "accent": "#FFB547", "accent-soft": "#2B2310"
+    "bg": "#0B1517",
+    "surface": "#111F22",
+    "surface-2": "#17282C",
+    "border": "#22383D",
+    "text": "#E3EFF1",
+    "muted": "#9BB1B6",
+    "faint": "#6B8187",
+    "brand": "#4CC3DE",
+    "brand-strong": "#7AD6EA",
+    "brand-soft": "#133238",
+    "on-brand": "#04161A",
+    "ok": "#3CCB92",
+    "ok-soft": "#10291F",
+    "ok-border": "#1F4A39",
+    "warn": "#FFAE5C",
+    "warn-soft": "#2C1F10",
+    "warn-border": "#5A3B19",
+    "danger": "#FF6B75",
+    "danger-soft": "#2D1517",
+    "danger-border": "#5B252A",
+    "accent": "#FFB547",
+    "accent-soft": "#2B2310"
   },
   "logo": [
-    { "d": "M32 5l27 23h-8v22a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V28H5z", "web": "gradient", "icon": "#FFFFFF", "splash": "#0E7490" },
-    { "d": "M13 40c4.5 0 4.5-3.2 9.5-3.2s5 3.2 9.5 3.2 4.5-3.2 9.5-3.2 5 3.2 9.5 3.2v6.5c-4.5 0-4.5-3.2-9.5-3.2s-5 3.2-9.5 3.2-4.5-3.2-9.5-3.2-5 3.2-9.5 3.2z", "web": "#FFFFFF", "icon": "#0E7490", "splash": "#FFFFFF", "mono": false },
-    { "d": "M28 20h8v8h-8z", "web": "#FFFFFF", "icon": "#0E7490", "splash": "#FFFFFF", "mono": false }
+    {
+      "d": "M32 5l27 23h-8v22a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V28H5z",
+      "web": "gradient",
+      "icon": "#FFFFFF",
+      "splash": "#0E7490"
+    },
+    {
+      "d": "M13 40c4.5 0 4.5-3.2 9.5-3.2s5 3.2 9.5 3.2 4.5-3.2 9.5-3.2 5 3.2 9.5 3.2v6.5c-4.5 0-4.5-3.2-9.5-3.2s-5 3.2-9.5 3.2-4.5-3.2-9.5-3.2-5 3.2-9.5 3.2z",
+      "web": "#FFFFFF",
+      "icon": "#0E7490",
+      "splash": "#FFFFFF",
+      "mono": false
+    },
+    {
+      "d": "M28 20h8v8h-8z",
+      "web": "#FFFFFF",
+      "icon": "#0E7490",
+      "splash": "#FFFFFF",
+      "mono": false
+    }
   ],
   "og": {
     "title": "আশ্রয়",
     "subtitle": "Ashroy",
-    "lines": ["দুর্যোগে পাশে — বৃষ্টি, ঝড় ও বন্যার পূর্বাভাস", "Shelters · live flood map · SOS · preparedness"],
-    "pills": ["কাছের আশ্রয়কেন্দ্র খুঁজুন", "Free · Bangla &amp; English"]
+    "lines": [
+      "দুর্যোগে পাশে — বৃষ্টি, ঝড় ও বন্যার পূর্বাভাস",
+      "Shelters · live flood map · SOS · preparedness"
+    ],
+    "pills": [
+      "কাছের আশ্রয়কেন্দ্র খুঁজুন",
+      "Free · Bangla &amp; English"
+    ]
   },
-  "topics": ["disaster-management", "flood", "cyclone", "bangladesh", "bangla", "openstreetmap", "open-meteo", "leaflet", "emergency", "pwa", "capacitor", "android", "react", "typescript"]
+  "topics": [
+    "disaster-management",
+    "flood",
+    "cyclone",
+    "bangladesh",
+    "bangla",
+    "openstreetmap",
+    "open-meteo",
+    "leaflet",
+    "emergency",
+    "pwa",
+    "capacitor",
+    "android",
+    "react",
+    "typescript"
+  ],
+  "homepage": "https://ashroy-bd.vercel.app"
 }
